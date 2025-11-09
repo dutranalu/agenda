@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Agenda de Contatos</title>
+    <style>
+        /* Reset e base */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #fdfdc9;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 30px 40px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 600px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #6c3a85;
+            font-weight: 600;
+        }
+
+        /* Formulário */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        input {
+            padding: 12px 15px;
+            border: 2px solid #c69fd5;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            border-color: #a875bb;
+            box-shadow: 0 0 6px rgba(198, 159, 213, 0.6);
+            outline: none;
+        }
+
+        button {
+            padding: 12px;
+            background-color: #c69fd5;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        button:hover {
+            background-color: #b389c4;
+            transform: translateY(-2px);
+        }
+
+        /* Tabela */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #c69fd5;
+            color: #fff;
+            font-weight: 500;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f9f5fa;
+        }
+
+        tbody tr:hover {
+            background-color: #fdfdc9;
+            transition: background-color 0.3s ease;
+        }
+
+        /* Responsividade */
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            table, th, td {
+                font-size: 14px;
+            }
+
+            button, input {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Agenda de Contatos</h1>
+
+        <!-- Formulário -->
+        <form id="contatoForm">
+            <input type="text" id="nome" placeholder="Nome" required>
+            <input type="text" id="telefone" placeholder="Telefone" required>
+            <button type="submit">Cadastrar</button>
+        </form>
+
+        <!-- Tabela -->
+        <table id="tabelaContatos">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Telefone</th>
+                </tr>
+            </thead>
+            <tbody>
+            
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        const form = document.getElementById('contatoForm');
+        const tabela = document.getElementById('tabelaContatos').getElementsByTagName('tbody')[0];
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nome = document.getElementById('nome').value.trim();
+            const telefone = document.getElementById('telefone').value.trim();
+
+            if (nome && telefone) {
+                const novaLinha = tabela.insertRow();
+
+                const celulaNome = novaLinha.insertCell(0);
+                const celulaTelefone = novaLinha.insertCell(1);
+
+                celulaNome.textContent = nome;
+                celulaTelefone.textContent = telefone;
+
+                form.reset();
+            }
+        });
+    </script>
+</body>
+</html>
+
+
